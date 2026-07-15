@@ -1,0 +1,9 @@
+.footerCls {
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    gap: 1rem;                 
+    padding: 1rem;
+    border-top: 1px solid #dddbda;
+    margin-top: 1rem;
+}

@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Generate Lead for Loan">
+        <div class="slds-p-around_medium">
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="First Name" name="firstName" type="text" onchange={handleChange}></lightning-input>
+                    <lightning-input label="Last Name" name="lastName" type="text" required onchange={handleChange}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-combobox label="Lead Source" name="sourceValue" options={sourceOptions} value={leadRecord.sourceValue} onchange={handleChange}></lightning-combobox>
+                    <lightning-combobox label="Type" name="typeValue" options={typeOptions} value={leadRecord.typeValue} onchange={handleChange}></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="Phone" name="phone" type="phone" onchange={handleChange}></lightning-input>
+                    <lightning-input label="Email" name="email" otype="email" onchange={handleChange}></lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+            <div class="slds-float_center slds-p-around_small footerCls">
+                <lightning-button name="save" label="Save" variant="brand" onclick={handleSave}></lightning-button>
+                <lightning-button name="cancel" label="Cancel" variant="neutral" onclick={handleCancel}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

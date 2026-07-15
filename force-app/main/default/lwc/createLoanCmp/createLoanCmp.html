@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="New Loan Application">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" padding="around-small">
+                <lightning-input label="Applicant Name" name="applicantName" type="text" onchange={handleChange}></lightning-input>
+                <lightning-input label="Occupation" name="occupation" type="" onchange={handleChange}></lightning-input>
+                <template if:true={isSalaried}>
+                    <lightning-input label="Monthly Gross Income" name="monthlyGrossIncome" type="number" onchange={handleChange}></lightning-input>
+                </template>
+                <lightning-input label="Loan Amount Needed?" name="loanAmountNeeded" type="number" onchange={handleChange}></lightning-input>
+                <lightning-input label="Tenure (In Years)" name="tenure" type="number" onchange={handleChange}></lightning-input>
+                <template if:true={isCoApplicant}>
+                    <lightning-input label="Co-Applicant Name" name="coApplicantName" type="text" onchange={handleChange}></lightning-input>
+                </template>
+                <lightning-input label="Loan Type" name="loanType" type="text" onchange={handleChange}></lightning-input>
+                <!-- Loan Account -->
+                <lightning-record-picker
+                    label="Loan Account"
+                    name="Loan_Account__c"
+                    object-api-name="Account"
+                    onchange={handleLookupChange}>
+                </lightning-record-picker>
+                <!-- Loan Lead -->
+                <lightning-record-picker
+                    label="Loan Lead"
+                    name="Lead__c"
+                    object-api-name="Lead"
+                    onchange={handleLookupChange}>
+                </lightning-record-picker>
+
+                <!-- Loan Officer -->
+                <lightning-record-picker
+                    label="Loan Officer"
+                    name="Loan_Officer__c"
+                    object-api-name="User"
+                    onchange={handleLookupChange}>
+                </lightning-record-picker>
+            </lightning-layout-item>
+        </lightning-layout>
+        <div class="slds-float_center slds-p-around_small footerCls">
+                <lightning-button name="save" label="Save" variant="brand" onclick={handleSave}></lightning-button>
+                <lightning-button name="cancel" label="Cancel" variant="neutral" onclick={handleCancel}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

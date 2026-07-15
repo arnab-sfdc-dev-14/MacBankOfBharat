@@ -1,0 +1,6 @@
+<aura:component implements="lightning:actionOverride">
+    <c:createLoanCmp />
+</aura:component>
+
+
+
